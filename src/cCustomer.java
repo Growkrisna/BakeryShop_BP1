@@ -18,6 +18,10 @@ public class cCustomer {
         this.phone = phone;
     }
 
+    public int getId_Customer(){
+        return id_Customer;
+    }
+
     public String getName(){
         return name;
     }
