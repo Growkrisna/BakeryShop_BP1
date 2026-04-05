@@ -19,9 +19,9 @@ public class App {
 
         ArrayList<cProduk> produkList = new ArrayList<>();
 
-        produkList.add(new cProduk("Roti Coklat",15000,roti));
-        produkList.add(new cProduk("Brownies Keju",25000,brownies));
-        produkList.add(new cProduk("Nastar",30000,kue));
+        produkList.add(new Roti("Roti Coklat",15000,roti));
+        produkList.add(new brownies("Brownies Keju",25000,brownies));
+        produkList.add(new kue("Nastar",30000,kue));
 
         menu(produkList, categoryList);
 
@@ -314,7 +314,21 @@ public class App {
 
             Category cat = categoryList.get(nomorKat-1);
 
-            cProduk produkBaru = new cProduk(nama,harga,cat);
+            cProduk produkBaru;
+
+            if(cat.getName().equalsIgnoreCase("Roti")){
+                produkBaru = new Roti(nama, harga, cat);
+            }
+            else if(cat.getName().equalsIgnoreCase("Brownies")){
+                produkBaru = new brownies(nama, harga, cat);
+            }
+            else if(cat.getName().equalsIgnoreCase("Kue Kering")){
+                produkBaru = new kue(nama, harga, cat);
+            }
+            else{
+                produkBaru = new cProduk(nama, harga, cat); // fallback
+            }
+
 
             produkList.add(produkBaru);
 
