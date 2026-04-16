@@ -8,6 +8,14 @@ public class cDetailOrder {
         this.jumlah = jumlah;
     }
 
+    public cProduk getProduk(){
+    return produk;
+    }
+
+    public int getJumlah(){
+        return jumlah;
+    }
+
     public double getSubtotal(){
         return produk.getPrice() * jumlah;
     }
